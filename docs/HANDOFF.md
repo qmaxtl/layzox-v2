@@ -35,3 +35,5 @@ Review “Business automation for the work between teams.” Scroll or use Watch
 Review feat/cinematic-experience. Confirm the hosting project and verify durable lead capture and notification delivery before routing production traffic.
 
 The cinematic stage now projects the interactive dashboard itself onto the laptop. Review the transition in both scroll directions. The same panel becomes interactive at the end. Short, narrow and reduced-motion viewports use the regular document layout.
+
+Review Solutions from the desktop header or mobile navigation. Each of the six solution detail pages has a workflow example and a cross-product directory.

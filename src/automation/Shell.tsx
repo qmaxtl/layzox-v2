@@ -87,6 +87,7 @@ export function AuditBanner() {
 export function Shell() {
   const [menu, setMenu] = useState(false),
     [drop, setDrop] = useState<string | null>(null);
+  const hoverOpened = useRef(false);
   const location = useLocation(),
     header = useRef<HTMLElement>(null),
     menuButton = useRef<HTMLButtonElement>(null);
@@ -102,6 +103,22 @@ export function Shell() {
     document.addEventListener("click", close);
     return () => document.removeEventListener("click", close);
   }, []);
+  useEffect(() => {
+    if (!drop && !menu) return;
+    function dismiss(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      hoverOpened.current = false;
+      if (drop) {
+        header.current?.querySelector<HTMLButtonElement>(`[aria-controls="nav-${drop}"]`)?.focus();
+        setDrop(null);
+      } else {
+        setMenu(false);
+        menuButton.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", dismiss);
+    return () => document.removeEventListener("keydown", dismiss);
+  }, [drop, menu]);
   const groups: { [key: string]: { name: string; path: string }[] } = {
     Solutions: [{ name: "All solutions", path: "/solutions" }, ...solutions.map((s) => ({
       name: s.name,
@@ -128,18 +145,14 @@ export function Shell() {
       </a>
       <header
         ref={header}
-        className="site-header"
-        onKeyDown={(e) => {
-          if (e.key === "Escape") {
-            if (drop) {
-              header.current?.querySelector<HTMLButtonElement>(`[aria-controls="nav-${drop}"]`)?.focus();
-              setDrop(null);
-            } else if (menu) {
-              setMenu(false);
-              menuButton.current?.focus();
-            }
-          }
+        onPointerLeave={(event) => {
+          if (event.pointerType === "mouse" && hoverOpened.current && !header.current?.querySelector(".mega-menu :focus")) setDrop(null);
         }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setDrop(null);
+        }}
+        className="site-header"
+
       >
         <Link to="/">
           <Brand />
@@ -168,17 +181,29 @@ export function Shell() {
             "Company",
           ].map((name) =>
             groups[name] ? (
-              <div className="nav-group" key={name}>
+              <div className="nav-group" key={name}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse" && matchMedia("(min-width:1100px) and (hover:hover)").matches) {
+                    hoverOpened.current = true;
+                    setDrop(name);
+                  }
+                }}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setDrop(current => current === name ? null : current);
+                }}>
                 <button
                   aria-expanded={drop === name}
                   aria-controls={drop === name ? `nav-${name}` : undefined}
-                  onClick={() => setDrop(drop === name ? null : name)}
+                  onClick={() => {
+                    setDrop(hoverOpened.current ? name : drop === name ? null : name);
+                    hoverOpened.current = false;
+                  }}
                 >
                   {name}
                   <ChevronDown size={14} />
                 </button>
                 {drop === name && (
-                  <div id={`nav-${name}`} className="mega-menu">
+                  <div id={`nav-${name}`} className="mega-menu" data-group={name}>
                     <div className="mega-intro"><span className="eyebrow">Explore {name}</span><strong>{name === "Solutions" ? "Engineering connected operations." : name === "Studio" ? "Experience automation in action." : name === "Resources" ? "Plan your next step." : "Meet Layzox."}</strong></div><div className="mega-links">
                     {groups[name].map((x) => (
                       <Link
@@ -189,7 +214,7 @@ export function Shell() {
                           setMenu(false);
                         }}
                       >
-                        {x.name}
+                        <span><strong>{x.name}</strong>{name === "Solutions" && <small>{solutions.find(s => x.path === `/solutions/${s.slug}`)?.description ?? "Browse the full automation catalogue."}</small>}</span>
                         <ArrowRight size={15} />
                       </Link>
                     ))}</div>
@@ -199,6 +224,7 @@ export function Shell() {
             ) : (
               <Link
                 key={name}
+                onPointerEnter={(event) => { if (event.pointerType === "mouse") setDrop(null); }}
                 to={name === "Industries" ? "/industries" : "/use-cases"}
               >
                 {name}

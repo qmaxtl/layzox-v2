@@ -8,6 +8,11 @@ function ServiceVisual({label,steps}:{label:string;steps:string[]}) { return <fi
 export function Solutions() {
   const { slug } = useParams();
   const s = solutions.find((x) => x.slug === slug);
+  const workflows: Record<string, number> = {
+    "business-process": 2, "ai-agents": 1, "sales-marketing": 0,
+    "customer-support": 1, "integrations-data": 2, "whatsapp": 3,
+  };
+  const workflow = s ? demos[workflows[s.slug]] : null;
   if (slug && !s) return <NotFound />;
   return (
     <div className="page-wrap">
@@ -29,7 +34,11 @@ export function Solutions() {
             : "From the first enquiry to the final report, connect your people, processes and tools with automation designed around the way you work."}
         </p>
       </div>
-      <ServiceVisual label={s ? s.name : "Connected business operations"} steps={["Capture","Orchestrate","Review","Deliver"]}/>
+      {s && workflow ? <section className="product-workflow">
+        <div><span className="eyebrow">Example workflow</span><h2>{workflow.name}</h2><p>{workflow.sample}</p>
+        <Link className="text-link" to={`/lab?workflow=${workflows[s.slug]}`}>Try the simulation <ArrowRight size={16}/></Link></div>
+        <ol>{workflow.steps.map((step,i)=><li key={step}><strong>{step}</strong><span>{workflow.details[i]}</span></li>)}</ol>
+      </section> : <ServiceVisual label="Connected business operations" steps={["Capture","Orchestrate","Review","Deliver"]}/>}
       {s ? (
         <>
           <section className="detail-grid">
@@ -58,7 +67,7 @@ export function Solutions() {
                 quality and available APIs. Sensitive or uncertain decisions
                 stay with your team.
               </p>
-              <Link className="text-link" to="/lab">
+              <Link className="text-link" to={`/lab?workflow=${workflows[s.slug]}`}>
                 Explore a simulated workflow <ArrowRight size={16} />
               </Link>
             </div>
@@ -98,6 +107,13 @@ export function Solutions() {
           ))}
         </div>
       )}
+      {s && <nav className="product-directory" aria-label="Browse automation solutions">
+        <h2>Explore solutions</h2><div>{solutions.map(item => (
+          <Link key={item.slug} to={`/solutions/${item.slug}`} aria-current={item.slug === slug ? "page" : undefined}>
+            <item.icon size={20}/><span>{item.name}</span><ArrowRight size={16}/>
+          </Link>
+        ))}</div>
+      </nav>}
       <AuditBanner />
     </div>
   );

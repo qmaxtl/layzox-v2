@@ -53,3 +53,5 @@ Guided operations presentation: clean ESLint, TypeScript, 12 Node tests and 20 p
 Lint, typecheck, 13 tests and a 20-route production build passed. Chromium exercised the four-step walkthrough using production assets at 1440×900, 1024×540, 390×844, 320×640 and 1024×768, including reduced motion. The checks covered viewport overflow, runtime errors and manual approval.
 
 Reviewed six scroll positions against the reported double-image transition. The production bundle passed the approval walkthrough at 1440×900, 1024×540, 390×844, 320×640 and 1024×768. Lint, typecheck, 13 tests and the 20-route production build passed.
+
+Verified the Solutions menu using desktop hover, Escape, keyboard reopening and mobile tap. Opened all six product routes at 1440px and 390px, checked their simulation links and checked viewport overflow.
