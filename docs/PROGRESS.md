@@ -41,3 +41,5 @@ The presentation now opens inside an original blue-hour operations studio. Scrol
 ## Cinematic release candidate
 
 The cinematic branch now opens with the enquiry-to-approval use case. The laptop preview shows the source, owner and next action. The hero controls leave the tab sequence when they fade out.
+
+Replaced the painted laptop preview and dashboard crossfade with a single perspective-mapped HTML dashboard. Revised the homepage capability spread, inner-page headings and shared footer using locally hosted studio photography and routing artwork.

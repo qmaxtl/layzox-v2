@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Pause, Play } from "lucide-react";
 import { Link } from "react-router-dom";
 import SignalStudio from "./SignalStudio";
-import CinematicCanvas from "./CinematicCanvas";
+import { positionScreen } from "./screenProjection";
 import "./presentation.css";
 import "./cinematic.css";
 
@@ -36,18 +36,15 @@ export default function StudioScene() {
       const progress = Math.max(0, Math.min(1, (top - root.getBoundingClientRect().top) / Math.max(1, distance)));
       const cinematic = !media.matches && window.innerWidth >= 900 && window.innerHeight >= 500;
       setProgress(cinematic ? progress : 0);
-      const p = Math.min(1, progress / .78);
-      const eased = p * p * (3 - 2 * p);
       setCinematicMode(cinematic);
-      root.style.setProperty("--takeover", String(cinematic ? Math.max(0, Math.min(1, (progress - .65) / .23)) : 1));
-      root.style.setProperty("--scene-opacity", String(cinematic ? 1 - Math.max(0, Math.min(1, (progress - .72) / .18)) : 1));
-      root.style.setProperty("--camera", String(cinematic ? 1 + eased * 2.45 : 1));
+      if (cinematic && panel.current) positionScreen(sticky, panel.current, progress);
       root.style.setProperty("--intro-opacity", String(cinematic ? Math.max(0, 1-progress*7) : 1));
-      setReading(progress > (cinematic ? .72 : .59));
+      setReading(progress > (cinematic ? .82 : .59));
     }
     function queue() { if(frame) return; frame = requestAnimationFrame(() => { frame=0; render(); }); }
     const ro = new ResizeObserver(queue);
     ro.observe(root);
+    if (panel.current) ro.observe(panel.current);
     window.addEventListener("scroll", queue, { passive:true });
     media.addEventListener("change", queue);
     render();
@@ -72,8 +69,7 @@ export default function StudioScene() {
     window.scrollTo({ top, behavior:"instant" });
     setReading(true);
     setProgress(1);
-    root.style.setProperty("--takeover","1");
-    root.style.setProperty("--scene-opacity","0");
+    if (panel.current) positionScreen(sticky, panel.current, 1);
     root.style.setProperty("--intro-opacity","0");
     requestAnimationFrame(() => panel.current?.focus({ preventScroll:true }));
   }
@@ -81,7 +77,6 @@ export default function StudioScene() {
   return <section className="film-track" ref={track} aria-labelledby="cover-heading">
     <div className="film-sticky" data-reading={reading}>
       <div className="film-photo"><img src="/layzox-office.webp" alt="" fetchPriority="high" /></div>
-      <div className="cinematic-layer"><CinematicCanvas progress={progress}/></div>
       <div className="film-shade"/>
       <div className="film-intro" inert={cinematicMode && progress >= 1/7}>
         <p className="lx-kicker">Layzox India Private Limited</p>
