@@ -1,0 +1,65 @@
+.film-photo{transform:none;opacity:1;background:#0b1020}
+.film-photo>img{width:100%;height:100%;object-fit:cover;object-position:65% center}
+.cinematic-layer{display:none;position:absolute;inset:0;z-index:-3;pointer-events:none}
+.cinematic-canvas{display:block;width:100%;height:100%}
+.film-intro h1{font-weight:500;letter-spacing:-.045em;max-width:12ch}
+.film-intro h1 em{font-family:inherit;font-style:normal;color:#fff}
+.film-intro{max-width:1240px}
+.film-intro[inert]{pointer-events:none}
+@media(min-width:900px) and (min-height:500px) and (prefers-reduced-motion:no-preference){
+.film-track{height:280svh;min-height:0;background:#f6f5f1}
+.film-sticky{background:#f6f5f1;min-height:0}
+.film-photo,.cinematic-layer{opacity:var(--scene-opacity,1)}
+.cinematic-layer{display:block;z-index:-2}
+.film-shade{z-index:-1;opacity:var(--scene-opacity,1);background:linear-gradient(90deg,#061022df, #06102280 35%,transparent 62%)}
+.film-intro h1{font-size:clamp(48px,5.2vw,76px)}
+.film-console{width:min(1240px,94%);max-width:none;background:#f6f5f1;color:#10243b;border:0;border-radius:4px;box-shadow:none;transform:scale(calc(.96 + .04 * var(--takeover,0)));transition:none}
+.film-sticky[data-reading=true] .film-console{opacity:var(--takeover,1);transform:scale(calc(.96 + .04 * var(--takeover,1)))}
+.film-index,.film-index button{border-color:#d9d6cc}
+.film-index button,.film-index small,.film-index button>span,.film-play{color:#33465c}
+.film-index button[aria-current]{color:#1757a8}
+}
+@media(max-width:899px),(max-height:499px),(prefers-reduced-motion:reduce){
+.film-track{height:auto;min-height:0}
+.film-sticky{position:relative;top:0;height:auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;overflow:visible;background:#08162c}
+.film-photo{inset:0 0 auto;height:clamp(420px,75svh,680px)}
+.film-shade{inset:0 0 auto;height:clamp(420px,75svh,680px);background:linear-gradient(90deg,#061022e8,#06102255)}
+.film-intro{min-height:clamp(420px,75svh,680px);padding:48px 0;display:flex;flex-direction:column;justify-content:center;opacity:1;margin:0 auto}
+.film-console,.film-sticky[data-reading=true] .film-console{visibility:visible;opacity:1;transform:none;width:94%;margin:24px auto;max-height:none;overflow:visible}
+}
+
+/* Keep the mobile office image separate from the headline and workflow controls. */
+@media(max-width:760px){
+.film-sticky{background:#08162c}
+.film-intro{position:relative;min-height:0;padding:40px 0 26px;width:90%;margin:0 auto;order:0}
+.film-photo{position:relative;inset:auto;height:clamp(220px,56vw,390px);order:1;z-index:0;container-type:normal;opacity:1!important}
+.film-photo>img{object-position:65% center}
+.film-shade{display:none}
+.film-console,.film-sticky[data-reading=true] .film-console{order:2;grid-template-columns:minmax(0,1fr);margin:20px auto 28px;min-width:0}
+.film-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.film-index button{min-height:44px;text-align:left;justify-content:flex-start;padding:8px}
+.film-actions button,.film-actions a,.film-play{min-height:44px}
+}
+@media(min-width:761px) and (max-width:899px){.film-console{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+@media(min-width:900px) and (min-height:500px) and (prefers-reduced-motion:no-preference){
+  .film-track {height:220svh}
+  .film-sticky {background:radial-gradient(ellipse at 70% 25%,#183552,#071426 72%)}
+  .film-sticky .film-photo>img {position:absolute;left:0;top:0;width:1672px;height:941px;max-width:none;transform-origin:0 0;transform:var(--photo-transform);object-fit:fill}
+  .film-sticky .film-console,.film-sticky[data-reading=true] .film-console {
+    position:absolute;left:0;top:0;margin:0;width:min(1190px,92%);max-height:92%;
+    overflow:auto;visibility:visible;opacity:1;transform-origin:0 0;transform:var(--screen-transform);
+    background:#f6f5f1;border-radius:5px;box-shadow:0 12px 56px #03102036;
+  }
+  .film-intro {position:relative;z-index:1;pointer-events:none}
+  .film-intro .film-actions {pointer-events:auto}
+}
+
+.film-intro h1 {font-size:clamp(48px,6.25vw,96px);line-height:.98;letter-spacing:-.065em}
+.film-intro h1 em {color:#bcf3fc}
+.film-console .desk-caption {letter-spacing:.06em}
+@media(min-width:900px) and (min-height:500px) and (prefers-reduced-motion:no-preference){
+  .film-console .film-chapters {padding:clamp(12px,2vw,32px);border-left:3px solid #285f91}
+  .film-console .film-index button[aria-current="step"] {background:#e2ebef}
+  .film-console .film-index button {padding-inline:10px}
+}
