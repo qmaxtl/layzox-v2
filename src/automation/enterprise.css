@@ -51,3 +51,5 @@
 .page-wrap .page-heading h1 {color:#fff;letter-spacing:-.05em}
 .page-wrap .page-heading p {color:#d2e1ef}
 .page-wrap .page-heading .eyebrow {color:#92e8f9}
+.page-wrap .page-heading {max-width:none}
+.page-wrap .page-heading h1 em {color:#9fe5f3}
