@@ -9,6 +9,8 @@ import {
 export const solutions = [
   {
     slug: "business-process",
+    practice: "Operations",
+    example: ["Purchase request", "Route by approval limit", "Finance review queue"],
     name: "Business Process Automation",
     icon: Layers,
     description: "Automate daily operations, approvals and workflows.",
@@ -20,6 +22,8 @@ export const solutions = [
   },
   {
     slug: "ai-agents",
+    practice: "Operations",
+    example: ["Incoming support question", "Retrieve approved guidance", "Draft for agent review"],
     name: "AI Workflows & Agents",
     icon: Bot,
     description: "AI-assisted workflows for sales, support and operations.",
@@ -31,6 +35,8 @@ export const solutions = [
   },
   {
     slug: "sales-marketing",
+    practice: "Customer teams",
+    example: ["New website enquiry", "Assign by account territory", "Follow-up in CRM"],
     name: "Sales & Marketing Automation",
     icon: Megaphone,
     description: "Connect lead capture, follow-up, CRM and campaigns.",
@@ -42,6 +48,8 @@ export const solutions = [
   },
   {
     slug: "customer-support",
+    practice: "Customer teams",
+    example: ["Customer reports a refund issue", "Flag for billing review", "Ticket with conversation history"],
     name: "Customer Support Automation",
     icon: Headphones,
     description: "Connect ticketing, suggested replies and human support.",
@@ -53,6 +61,8 @@ export const solutions = [
   },
   {
     slug: "integrations-data",
+    practice: "Connected systems",
+    example: ["Updated customer record", "Match by external ID", "Validated CRM update"],
     name: "Integrations & Data Automation",
     icon: Link2,
     description: "Connect your tools, sync data and reduce manual entry.",
@@ -64,6 +74,8 @@ export const solutions = [
   },
   {
     slug: "whatsapp",
+    practice: "Connected systems",
+    example: ["WhatsApp workshop enquiry", "Check consent and intent", "Conversation assigned to sales"],
     name: "WhatsApp Automation",
     icon: MessageCircle,
     description: "Organise enquiries, approved replies and human handoffs.",

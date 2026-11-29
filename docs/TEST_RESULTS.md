@@ -55,3 +55,5 @@ Lint, typecheck, 13 tests and a 20-route production build passed. Chromium exerc
 Reviewed six scroll positions against the reported double-image transition. The production bundle passed the approval walkthrough at 1440×900, 1024×540, 390×844, 320×640 and 1024×768. Lint, typecheck, 13 tests and the 20-route production build passed.
 
 Verified the Solutions menu using desktop hover, Escape, keyboard reopening and mobile tap. Opened all six product routes at 1440px and 390px, checked their simulation links and checked viewport overflow.
+
+Catalogue revision: production build generated 20 routes. Verified six direct homepage solution links and the example handoff on desktop and mobile.

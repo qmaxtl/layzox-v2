@@ -16,7 +16,8 @@ export function Solutions() {
   if (slug && !s) return <NotFound />;
   return (
     <div className="page-wrap">
-      <div className="page-heading">
+      <div className={s ? "page-heading solution-masthead" : "page-heading"}>
+        <div>
         <span className="eyebrow">Implemented for your business</span>
         <h1>
           {s ? (
@@ -33,6 +34,11 @@ export function Solutions() {
             ? s.description
             : "From the first enquiry to the final report, connect your people, processes and tools with automation designed around the way you work."}
         </p>
+        </div>
+        {s && <aside className="solution-sample" aria-label="Illustrative automation">
+          <div><s.icon size={22}/><span>Example handoff</span></div>
+          <dl>{s.example.map((value,index)=><div key={value}><dt>{["Input","Rule","Output"][index]}</dt><dd>{value}</dd></div>)}</dl>
+        </aside>}
       </div>
       {s && workflow ? <section className="product-workflow">
         <div><span className="eyebrow">Example workflow</span><h2>{workflow.name}</h2><p>{workflow.sample}</p>

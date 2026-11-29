@@ -37,3 +37,5 @@ Review feat/cinematic-experience. Confirm the hosting project and verify durable
 The cinematic stage now projects the interactive dashboard itself onto the laptop. Review the transition in both scroll directions. The same panel becomes interactive at the end. Short, narrow and reduced-motion viewports use the regular document layout.
 
 Review Solutions from the desktop header or mobile navigation. Each of the six solution detail pages has a workflow example and a cross-product directory.
+
+Review the homepage catalogue and the six solution mastheads on desktop and mobile. Production still requires owner review and verified lead delivery.

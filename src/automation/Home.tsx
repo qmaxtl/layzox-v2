@@ -12,18 +12,15 @@ export default function Home() {
   return (
     <div className="lx-home">
       <StudioScene />
-      <section className="enterprise-intro"><p className="lx-kicker">Built for the way business works</p><h2>Complex operations.<br/>Clearer systems.</h2><p>We design and engineer connected software that helps teams move from fragmented tasks to reliable, measurable workflows.</p><Link className="lx-text" to="/about">Our approach <ArrowUpRight /></Link></section>
-      <section className="practice-section" aria-labelledby="practice-title">
-        <div className="practice-heading"><div><p className="lx-kicker">Automation capabilities</p><h2 id="practice-title">Engineering for<br />every handoff.</h2></div><p>Capture the request, move the right information and give people a clear point to review it.</p></div>
-        <div className="practice-index enterprise-capabilities">{solutions.map((s, index) => (
-          <details key={s.slug} name="capability" open={index === 0}>
-            <summary><s.icon size={23} /><span>{s.name}</span><span className="practice-toggle" aria-hidden="true" /></summary>
-            <div className="practice-detail">
-              <p>{s.description}</p>
-              <ul>{s.tasks.map(task => <li key={task}>{task}</li>)}</ul>
-              <Link className="lx-text" to={`/solutions/${s.slug}`}>Explore solution <ArrowUpRight /></Link>
-            </div>
-          </details>
+      <section className="studio-catalogue" aria-labelledby="practice-title">
+        <header><div><p className="lx-kicker">Automation solutions</p><h2 id="practice-title">What does your team<br/>need to automate?</h2></div>
+          <Link className="lx-text" to="/solutions">Browse all solutions <ArrowUpRight/></Link></header>
+        <div className="practice-columns">{["Operations", "Customer teams", "Connected systems"].map(practice => (
+          <section key={practice}><h3>{practice}</h3>{solutions.filter(solution => solution.practice === practice).map(solution => (
+            <Link key={solution.slug} to={`/solutions/${solution.slug}`}><solution.icon size={26} aria-hidden="true"/>
+              <div><strong>{solution.name}</strong><p>{solution.description}</p></div><ArrowUpRight size={18} aria-hidden="true"/>
+            </Link>
+          ))}</section>
         ))}</div>
       </section>
       <section className="lx-human">

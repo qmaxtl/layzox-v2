@@ -45,3 +45,5 @@ The cinematic branch now opens with the enquiry-to-approval use case. The laptop
 Replaced the painted laptop preview and dashboard crossfade with a single perspective-mapped HTML dashboard. Revised the homepage capability spread, inner-page headings and shared footer using locally hosted studio photography and routing artwork.
 
 Removed the blue ribbon asset. Updated the solutions menu for hover, touch and keyboard navigation. The six solution pages now link to applicable simulations and to one another.
+
+The homepage links directly to six solutions grouped by the work being automated. Each detail masthead shows a distinct illustrative input, rule and output alongside the solution description.
