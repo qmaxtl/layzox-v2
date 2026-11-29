@@ -47,3 +47,7 @@ Optical homepage revision: lint, typecheck, all 12 tests and the 20-route build 
 Workstation revision: tested Enter the workflow, editable CRM quantity, quotation total for 18 participants, approval, replay, visible action hit targets and page width at 320, 390, 680, 768 and 1440 CSS pixels with reduced motion. Visually checked wide and focused views. [Desktop comparison](screenshots/workstation-scroll.jpg).
 
 Guided operations presentation: clean ESLint, TypeScript, 12 Node tests and 20 prerendered routes. Chromium verified tour entry, quantity errors, quote totals, manual approval, replay, all four team filters and no document-width overflow at 320, 390, 768, 1440 and 1920 px. Verified guided playback, pause, normal-motion scroll stages, desktop/mobile menu and internal homepage destinations. The focused walkthrough passed the selected axe WCAG A/AA rules at 390 and 1440 px. [Presentation screenshots](screenshots/guided-operations.jpg).
+
+## Cinematic release candidate
+
+Lint, typecheck, 13 tests and a 20-route production build passed. Chromium exercised the four-step walkthrough using production assets at 1440×900, 1024×540, 390×844, 320×640 and 1024×768, including reduced motion. The checks covered viewport overflow, runtime errors and manual approval.

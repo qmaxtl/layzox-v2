@@ -34,15 +34,15 @@ export default function StudioScene() {
       const top = parseFloat(getComputedStyle(sticky).top) || 0;
       const distance = root.offsetHeight - sticky.offsetHeight;
       const progress = Math.max(0, Math.min(1, (top - root.getBoundingClientRect().top) / Math.max(1, distance)));
-      setProgress(progress);
+      const cinematic = !media.matches && window.innerWidth >= 900 && window.innerHeight >= 500;
+      setProgress(cinematic ? progress : 0);
       const p = Math.min(1, progress / .78);
       const eased = p * p * (3 - 2 * p);
-      const cinematic = !media.matches && window.innerWidth >= 900 && window.innerHeight >= 500;
       setCinematicMode(cinematic);
       root.style.setProperty("--takeover", String(cinematic ? Math.max(0, Math.min(1, (progress - .65) / .23)) : 1));
       root.style.setProperty("--scene-opacity", String(cinematic ? 1 - Math.max(0, Math.min(1, (progress - .72) / .18)) : 1));
       root.style.setProperty("--camera", String(cinematic ? 1 + eased * 2.45 : 1));
-      root.style.setProperty("--intro-opacity", String(Math.max(0,1-progress*(cinematic ? 7 : 2.5))));
+      root.style.setProperty("--intro-opacity", String(cinematic ? Math.max(0, 1-progress*7) : 1));
       setReading(progress > (cinematic ? .72 : .59));
     }
     function queue() { if(frame) return; frame = requestAnimationFrame(() => { frame=0; render(); }); }
@@ -83,10 +83,10 @@ export default function StudioScene() {
       <div className="film-photo"><img src="/layzox-office.webp" alt="" fetchPriority="high" /></div>
       <div className="cinematic-layer"><CinematicCanvas progress={progress}/></div>
       <div className="film-shade"/>
-      <div className="film-intro" inert={cinematicMode && reading}>
+      <div className="film-intro" inert={cinematicMode && progress >= 1/7}>
         <p className="lx-kicker">Layzox India Private Limited</p>
-        <h1 id="cover-heading">Business automation.<br/><em>Engineered for scale.</em></h1>
-        <p>Connect sales, support and operations with AI workflows built around the tools your people already use.</p>
+        <h1 id="cover-heading">From enquiry<br/><em>to approval.</em></h1>
+        <p>Turn a WhatsApp enquiry into a sales record and a ready-to-review quotation. See how Layzox connects the tools your team already uses.</p>
         <div className="film-actions"><button type="button" onClick={openWalkthrough}>Watch a workflow <ArrowDown size={16}/></button><Link to="/audit">Free automation audit <ArrowUpRight size={16}/></Link></div>
       </div>
       <div className="film-console" ref={panel} tabIndex={-1} inert={cinematicMode && !reading} role="region" aria-label="Interactive workflow dashboard">

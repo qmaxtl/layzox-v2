@@ -29,3 +29,7 @@ The latest preview opens with “Connect the work between systems.” Use Explor
 The current opening reads “One enquiry. Every handoff.” Scroll through the workstation or use Enter the workflow. The scene uses an original illustrative office image. The interface in its monitor is interactive HTML and retains the local sample enquiry throughout.
 
 Review “Business automation for the work between teams.” Scroll or use Watch a workflow, then select Play guided tour or step through manually. The guided tour stops at the human approval queue. Adjusting the participant count pauses playback. The experience lab has four team selectors linking to the corresponding full simulations.
+
+## Cinematic release candidate
+
+Review feat/cinematic-experience. Confirm the hosting project and verify durable lead capture and notification delivery before routing production traffic.

@@ -21,12 +21,31 @@ export default function CinematicCanvas({progress}:{progress:number}) {
     surface.width=sw;surface.height=sh;
     const ui=surface.getContext("2d");
     if(ui){
-      ui.fillStyle="#f6f5f1";ui.fillRect(0,0,sw,sh);
-      ui.fillStyle="#132842";ui.fillRect(0,0,sw,80);
-      ui.fillStyle="#fff";ui.font="600 26px system-ui";ui.fillText("LAYZOX / Workflow preview",48,50);
-      ui.fillStyle="#182d45";ui.font="600 48px system-ui";ui.fillText("Enquiry to approval",64,155);
-      for(let i=0;i<3;i++){ui.fillStyle="#dce5ed";ui.fillRect(64,200+i*75,672,50);ui.fillStyle="#2458a4";ui.fillRect(80,212+i*75,sw*(.32+i*.12),25);}
-
+      ui.fillStyle = "#f6f5f1";
+      ui.fillRect(0, 0, sw, sh);
+      ui.fillStyle = "#10243b";
+      ui.fillRect(0, 0, sw, 84);
+      ui.fillStyle = "#ffffff";
+      ui.font = "600 28px system-ui";
+      ui.fillText("LAYZOX", 44, 53);
+      ui.fillStyle = "#bcf3fc";
+      ui.font = "22px system-ui";
+      ui.fillText("Workflow preview", 550, 51);
+      ui.fillStyle = "#10243b";
+      ui.font = "600 48px system-ui";
+      ui.fillText("Team workshop", 44, 164);
+      const fields = [["Source", "WhatsApp enquiry"], ["Owner", "Sales desk"], ["Next step", "Prepare quotation"]];
+      fields.forEach(([label, value], index) => {
+        const y = 246 + index * 82;
+        ui.fillStyle = "#c6d4de";
+        ui.fillRect(44, y - 44, 712, 2);
+        ui.fillStyle = "#475c6e";
+        ui.font = "24px system-ui";
+        ui.fillText(label, 44, y);
+        ui.fillStyle = "#10243b";
+        ui.font = "600 28px system-ui";
+        ui.fillText(value, 295, y);
+      });
     }
     let raf=0;
     function draw(){
@@ -36,7 +55,7 @@ export default function CinematicCanvas({progress}:{progress:number}) {
       const dpr=Math.min(devicePixelRatio||1,2);
       if(el.width!==Math.round(w*dpr)||el.height!==Math.round(h*dpr)){el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);}
       ctx.setTransform(dpr,0,0,dpr,0,0);
-      const active=!media.matches&&w>=900&&h>=500;
+      const active=!media.matches&&window.innerWidth>=900&&window.innerHeight>=500;
       if(active&&latest.current>=.96)return;
       const p=active?smooth(latest.current/.78):0;
       const iw=img.naturalWidth,ih=img.naturalHeight;

@@ -37,3 +37,7 @@ The homepage opens with an original optical-routing illustration and a direct li
 Replaced the separate optical hero and form panel with a workstation scene. A scroll-driven camera move brings the functional demonstration monitor into focus. Small screens switch to a touch-sized view of the same form.
 
 The presentation now opens inside an original blue-hour operations studio. Scrolling moves from the establishing view into a narrated four-chapter sample workflow. Team-specific simulations, delivery methodology and a consolidated navigation menu connect the walkthrough to the wider site.
+
+## Cinematic release candidate
+
+The cinematic branch now opens with the enquiry-to-approval use case. The laptop preview shows the source, owner and next action. The hero controls leave the tab sequence when they fade out.
